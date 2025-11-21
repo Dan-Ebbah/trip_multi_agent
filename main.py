@@ -1,6 +1,13 @@
+from typing import Dict, Any, Callable, Optional
+
+from GraphOrchestrator import run_graph_orchestrator
 from ItineraryAgent import ItineraryAgent
 from PreferenceAgent import PreferenceAgent
 from PlannerAgent import PlannerAgent
+
+State = Dict[str, Any]
+NodeFunc = Callable[[State], Optional[str]]
+
 
 def pretty_print_itinerary(itinerary: dict):
     city = itinerary.get("destination_city", "Unknown City")
@@ -59,6 +66,9 @@ def main():
     itinerary = itinerary_agent.build_itinerary(prefs, plan)
 
     pretty_print_itinerary(itinerary)
+
+def run_graph_main():
+    run_graph_orchestrator()
 
 if __name__ == "__main__":
     main()
