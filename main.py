@@ -1,6 +1,14 @@
+import argparse
+from typing import Dict, Any, Callable, Optional
+
+from GraphOrchestrator import run_graph_orchestrator
 from ItineraryAgent import ItineraryAgent
 from PreferenceAgent import PreferenceAgent
 from PlannerAgent import PlannerAgent
+
+State = Dict[str, Any]
+NodeFunc = Callable[[State], Optional[str]]
+
 
 def pretty_print_itinerary(itinerary: dict):
     city = itinerary.get("destination_city", "Unknown City")
@@ -60,5 +68,23 @@ def main():
 
     pretty_print_itinerary(itinerary)
 
+def run_graph_main():
+    run_graph_orchestrator()
+
+
+def parse_args():
+    parser = argparse.ArgumentParser(description="Graph Orchestrator")
+    parser.add_argument(
+        "--mode",
+        choices=["simple", "graph"],
+        default="simple",
+        help="Mode to run the orchestrator: 'simple' for simple multi-agent trip planner, 'graph' for graph orchestrator.",
+    )
+    return parser.parse_args()
+
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    if args.mode == "graph":
+        run_graph_main()
+    else:
+        main()
